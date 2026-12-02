@@ -1,0 +1,19 @@
+[build]
+  command = "npm run build"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[redirects]]
+  from = "/api/*"
+  to = "https://said-set-api.adentra-demo.workers.dev/api/:splat"
+  status = 200
+  force = true
+
+[[plugins]]
+  package = "@netlify/plugin-csp-nonce"
+
+  [plugins.inputs]
+    reportOnly = false
+    unsafeEval = false
+    excludedPath = ["/api/*"]

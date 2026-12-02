@@ -1,0 +1,9 @@
+name = "said-set-api"
+main = "worker/api.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "said-set-prod"
+database_id = "5b7a8235-79af-41bf-a58e-d36543724786"
