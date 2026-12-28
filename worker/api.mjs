@@ -215,13 +215,20 @@ const worker = {
     const url=new URL(request.url),path=url.pathname;
     if(request.method==="OPTIONS")return new Response(null,{status:204,headers:{"Allow":"GET, POST, DELETE, OPTIONS"}});
     if(request.method!=="GET"&&request.method!=="POST"&&request.method!=="DELETE")return json({error:"Método não permitido."},405);
+    if(request.method!=="GET"){
+      const origin=request.headers.get("Origin");
+      const allowed=new Set(["https://saidset.netlify.app"]);
+      const local=env.LOCAL_PREVIEW&&/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin||"");
+      if(origin&&!allowed.has(origin)&&!local)return json({error:"Origem não autorizada."},403);
+      if(Number(request.headers.get("Content-Length")||0)>65536)return json({error:"Solicitação muito grande."},413);
+    }
     try {
-      if(path==="/health")return json({status:"ok",database:"connected"});
+      if(path==="/health"){await env.DB.prepare("SELECT 1 AS ok").first();return json({status:"ok",database:"connected"});}
       if(path==="/api/session"&&request.method==="GET"){
         const session=await getSession(request,env.DB);return session?json({session}):json({session:null},401);
       }
       if(path==="/api/session"&&request.method==="POST"){
-        const body=await request.json().catch(()=>({})),role=text(body.role),profile=profiles[role];if(!profile)return json({error:"Escolha um perfil válido."},400);
+        const body=await request.json().catch(()=>({})),role=text(body.role),profile=Object.hasOwn(profiles,role)?profiles[role]:null;if(!profile)return json({error:"Escolha um perfil válido."},400);
         const bytes=crypto.getRandomValues(new Uint8Array(32)),token=btoa(String.fromCharCode(...bytes)).replaceAll("+","-").replaceAll("/","_").replaceAll("=","");
         const userId=crypto.randomUUID(),now=new Date(),expires=new Date(now.getTime()+12*60*60*1000);
         await env.DB.prepare("DELETE FROM demo_sessions WHERE expires_at<=?").bind(now.toISOString()).run();
@@ -240,7 +247,8 @@ const worker = {
       if(path==="/api/updates"&&request.method==="POST")return await update(request,env.DB);
       return json({error:"Rota não encontrada."},404);
     } catch(error) {
-      return json({error:error instanceof Error?error.message:"Não foi possível concluir a solicitação."},500);
+      console.error("Said & Set API:",error);
+      return json({error:"Não foi possível concluir a solicitação. Tente novamente."},500);
     }
   },
 };

@@ -44,3 +44,7 @@ yarn-error.log*
 
 # OS metadata
 .DS_Store
+
+# Local agent-generated files
+/AGENTS.md
+/CLAUDE.md

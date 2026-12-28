@@ -13,7 +13,7 @@ export default function LandingPage() {
     <header className="marketing-header">
       <div className="marketing-nav marketing-container">
         <Link href="/" className="marketing-brand" aria-label="Said & Set, início">
-          <Image src="/media/said-set-logo-transparent.png" alt="" width={1170} height={714} priority sizes="95px"/>
+          <Image src="/media/said-set-logo-transparent.png" alt="" width={1170} height={714} unoptimized/>
           <span>Workspace de projetos</span>
         </Link>
         <nav className="marketing-links" aria-label="Navegação da página">
@@ -35,7 +35,7 @@ export default function LandingPage() {
           <div className="marketing-proof"><ShieldCheck size={18}/><span>Decisões revisadas por pessoas</span><b/><span>Projetos rastreáveis</span></div>
         </div>
         <div className="marketing-visual">
-          <Image src="/media/meeting-direction.webp" alt="Equipe reunida para revisar a direção de um projeto" fill priority sizes="(max-width: 800px) 100vw, 48vw" className="marketing-hero-image"/>
+          <Image src="/media/meeting-direction.webp" alt="Equipe reunida para revisar a direção de um projeto" fill priority unoptimized sizes="(max-width: 800px) 100vw, 48vw" className="marketing-hero-image"/>
           <div className="marketing-image-shade"/>
           <div className="marketing-image-tag"><span/><span>ESPAÇO DE TRABALHO</span></div>
           <div className="marketing-image-caption"><span className="marketing-caption-icon"><Layers3 size={23}/></span><div><small>SAID & SET</small><strong>Da conversa à entrega.</strong></div></div>
@@ -53,10 +53,10 @@ export default function LandingPage() {
       <section id="recursos" className="marketing-resources marketing-container">
         <div><span className="marketing-label">RECURSOS DO WORKSPACE</span><h2>Contexto e responsabilidade conectados.</h2><p>Consulte reuniões, acompanhe pendências e prepare atas para compartilhar com controle sobre as notas internas.</p><Link href="/login" className="marketing-resource-link">Entrar no workspace <ArrowRight size={17}/></Link></div>
         <div className="marketing-resource-grid">
-          <div><ClipboardList size={23}/><strong>Pautas e modelos</strong><span>Prepare encontros reutilizáveis.</span></div>
-          <div><CheckCheck size={23}/><strong>Decisões revisáveis</strong><span>Registre status e alterações.</span></div>
-          <div><Sparkles size={23}/><strong>Organização assistida</strong><span>Revise sugestões antes de salvar.</span></div>
-          <div><ListChecks size={23}/><strong>Exportação de ações</strong><span>Baixe os dados em CSV ou JSON.</span></div>
+          <article className="resource-photo"><Image src="/media/meeting-workshop.webp" alt="Anotações e materiais de planejamento sobre a mesa" width={624} height={416} unoptimized/><div><ClipboardList size={21}/><strong>Pautas e modelos</strong><span>Prepare encontros reutilizáveis.</span></div></article>
+          <article className="resource-photo"><Image src="/media/meeting-whiteboard.webp" alt="Equipe organizando assuntos em um quadro" width={624} height={416} unoptimized/><div><CheckCheck size={21}/><strong>Decisões revisáveis</strong><span>Registre status e alterações.</span></div></article>
+          <article className="resource-color resource-acid"><Sparkles size={24}/><strong>Organização assistida</strong><span>Revise sugestões antes de salvar.</span></article>
+          <article className="resource-color resource-blue"><ListChecks size={24}/><strong>Exportação de ações</strong><span>Baixe os dados em CSV ou JSON.</span></article>
         </div>
       </section>
     </main>
